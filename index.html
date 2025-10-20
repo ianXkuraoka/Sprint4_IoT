@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investe.ai - Assessor Virtual de Investimentos XP</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></link>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="logo">Investe.ai</div>
+            <div class="loading-spinner"></div>
+            <p>Carregando sua assessoria inteligente...</p>
+        </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen" style="display: none;">
+        <div class="login-container">
+            <div class="logo-large">Investe.ai</div>
+            <p class="tagline">Seu assessor virtual inteligente da XP</p>
+            <p class="subtitle">Recomendações personalizadas com IA para democratizar investimentos</p>
+            
+            <div class="login-form">
+                <i class="fas fa-user"></i>
+                <div class="input-group">
+                    <input type="text" id="login-user" placeholder="CPF ou email">
+                </div>
+                <i class="fas fa-lock"></i>
+                <div class="input-group">
+                    <input type="password" id="login-password" placeholder="Senha">
+                </div>
+                <button class="btn-primary" onclick="login()">Começar Investindo</button>
+                <button class="btn-primary" onclick="showFaceLogin()" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); margin-top: 0.5rem;">
+                    <i class="fas fa-user-lock"></i> Entrar com Reconhecimento Facial
+                </button>
+                <button class="btn-secondary" onclick="showFaceRegister()">
+                    <i class="fas fa-user-plus"></i> Registrar Rosto
+                </button>
+                <button class="btn-secondary" onclick="showDemo()">Ver Demonstração</button>
+            </div>
+            
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-robot"></i>
+                    <span>IA Avançada</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Carteiras Personalizadas</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Educação Financeira</span>
+                </div>
+            </div>
+            
+            <div class="stats">
+                <div class="stat">
+                    <strong>5M+</strong>
+                    <span>Novos Investidores</span>
+                </div>
+                <div class="stat">
+                    <strong>80%</strong>
+                    <span>Precisam de Orientação</span>
+                </div>
+                <div class="stat">
+                    <strong>100%</strong>
+                    <span>Conformidade CVM</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="main-app" class="screen" style="display: none;">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo-small">Investe.ai</div>
+                <div class="user-info">
+                    <span id="user-name">João Silva</span>
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" onclick="showPage('dashboard')">
+                <i class="fas fa-home"></i>
+                <span>Início</span>
+            </button>
+            <button class="nav-item" onclick="showPage('profile')">
+                <i class="fas fa-user-check"></i>
+                <span>Perfil</span>
+            </button>
+            <button class="nav-item" onclick="showPage('recommendation')">
+                <i class="fas fa-brain"></i>
+                <span>IA Assessor</span>
+            </button>
+            <button class="nav-item" onclick="showPage('portfolio')">
+                <i class="fas fa-chart-pie"></i>
+                <span>Carteira</span>
+            </button>
+            <button class="nav-item" onclick="showPage('education')">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Educação</span>
+            </button>
+        </nav>
+
+        <!-- Dashboard Page -->
+        <div id="dashboard-page" class="page active">
+            <div class="welcome-card">
+                <div class="welcome-header">
+                    <h2>Bem-vindo ao seu Assessor Virtual</h2>
+                    <div class="ai-status">
+                        <i class="fas fa-robot"></i>
+                        <span>IA Ativa</span>
+                    </div>
+                </div>
+                <div class="portfolio-summary">
+                    <div class="portfolio-value">
+                        <span class="label">Patrimônio Total</span>
+                        <span id="portfolio-value" class="value">R$ 47.850,00</span>
+                        <span class="growth positive">+12.5% (6m)</span>
+                    </div>
+                </div>
+                <div class="portfolio-actions">
+                    <button class="action-btn" onclick="showPage('recommendation')">
+                        <i class="fas fa-brain"></i>
+                        Nova Análise IA
+                    </button>
+                    <button class="action-btn" onclick="showPage('portfolio')">
+                        <i class="fas fa-chart-line"></i>
+                        Ver Carteira
+                    </button>
+                </div>
+            </div>
+
+            <div class="market-overview">
+                <div class="market-header">
+                    <h3>Visão Geral do Mercado</h3>
+                    <span class="update-time">Atualizado há 5min</span>
+                </div>
+                <div class="market-indicators">
+                    <div class="indicator">
+                        <span class="name">IBOVESPA</span>
+                        <span class="value positive">+0.85%</span>
+                    </div>
+                    <div class="indicator">
+                        <span class="name">CDI</span>
+                        <span class="value">11.25%</span>
+                    </div>
+                    <div class="indicator">
+                        <span class="name">USD/BRL</span>
+                        <span class="value negative">-0.12%</span>
+                    </div>
+                    <div class="indicator">
+                        <span class="name">IPCA</span>
+                        <span class="value">4.87%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ai-insights">
+                <h3>Insights da IA</h3>
+                <div class="insight-card">
+                    <div class="insight-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="insight-content">
+                        <h4>Oportunidade Identificada</h4>
+                        <p>Com a alta da Selic, considere aumentar exposição em renda fixa. Nossa IA sugere rebalanceamento para 60% RF.</p>
+                        <button class="btn-insight" onclick="showPage('recommendation')">Ver Recomendação</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <h3>Ações Rápidas</h3>
+                <div class="actions-grid">
+                    <button class="quick-action" onclick="showPage('profile')">
+                        <i class="fas fa-user-check"></i>
+                        <span>Atualizar Perfil</span>
+                    </button>
+                    <button class="quick-action" onclick="showPage('recommendation')">
+                        <i class="fas fa-robot"></i>
+                        <span>Consultar IA</span>
+                    </button>
+                    <button class="quick-action" onclick="showPage('education')">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Aprender</span>
+                    </button>
+                    <button class="quick-action" onclick="showAccessLogs()">
+                        <i class="fas fa-history"></i>
+                        <span>Logs de Acesso</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="recent-activities">
+                <h3>Atividades Recentes</h3>
+                <div id="recent-list" class="activity-list">
+                    <!-- Activities will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profile-page" class="page">
+            <div class="page-header">
+                <button class="btn-back" onclick="showPage('dashboard')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Perfil do Investidor</h2>
+            </div>
+
+            <div class="profile-form">
+                <div class="form-section">
+                    <h3>Informações Pessoais</h3>
+                    <div class="input-group">
+                        <label>Nome Completo</label>
+                        <input type="text" id="user-full-name" value="João Silva" readonly>
+                    </div>
+                    <div class="input-group">
+                        <label>CPF</label>
+                        <input type="text" id="user-cpf" value="123.456.789-00" readonly>
+                    </div>
+                    <div class="input-group">
+                        <label>Idade</label>
+                        <input type="number" id="user-age" placeholder="Ex: 35">
+                    </div>
+                    <div class="input-group">
+                        <label>Renda Mensal</label>
+                        <div class="currency-input">
+                            <span>R$</span>
+                            <input type="number" id="user-income" placeholder="0,00" step="0.01">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Perfil de Investidor (Suitability)</h3>
+                    <div class="input-group">
+                        <label>Como você se considera?</label>
+                        <select id="investor-profile">
+                            <option value="">Selecione seu perfil</option>
+                            <option value="conservador">Conservador - Priorizo segurança</option>
+                            <option value="moderado">Moderado - Aceito riscos moderados</option>
+                            <option value="agressivo">Agressivo - Busco alta rentabilidade</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Experiência com investimentos</label>
+                        <select id="investor-experience">
+                            <option value="">Selecione</option>
+                            <option value="iniciante">Iniciante - Nunca investi</option>
+                            <option value="basico">Básico - Já investi em poupança/CDB</option>
+                            <option value="intermediario">Intermediário - Tenho carteira diversificada</option>
+                            <option value="avancado">Avançado - Invisto há mais de 5 anos</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Liquidez e Objetivos</h3>
+                    <div class="input-group">
+                        <label>Quanto tem disponível para investir?</label>
+                        <div class="currency-input">
+                            <span>R$</span>
+                            <input type="number" id="available-liquidity" placeholder="0,00" step="0.01">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Principal objetivo</label>
+                        <select id="investment-objective">
+                            <option value="">Selecione</option>
+                            <option value="reserva-emergencia">Reserva de Emergência</option>
+                            <option value="aposentadoria">Aposentadoria</option>
+                            <option value="casa-propria">Casa Própria</option>
+                            <option value="educacao">Educação dos Filhos</option>
+                            <option value="viagem">Viagem</option>
+                            <option value="renda-extra">Renda Extra</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Prazo do investimento</label>
+                        <select id="investment-timeframe">
+                            <option value="">Selecione</option>
+                            <option value="curto">Curto prazo (até 2 anos)</option>
+                            <option value="medio">Médio prazo (2-5 anos)</option>
+                            <option value="longo">Longo prazo (mais de 5 anos)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Preferências de Investimento</h3>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="pref-renda-fixa">
+                            <span>Renda Fixa (CDB, LCI, LCA, Tesouro)</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="pref-acoes">
+                            <span>Ações (Bolsa de Valores)</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="pref-fundos">
+                            <span>Fundos de Investimento</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="pref-fiis">
+                            <span>Fundos Imobiliários (FIIs)</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="pref-internacional">
+                            <span>Investimentos Internacionais</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="pref-sustentavel">
+                            <span>Investimentos Sustentáveis (ESG)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button class="btn-primary" onclick="saveProfile()">Salvar Perfil</button>
+            </div>
+        </div>
+
+        <!-- AI Recommendation Page -->
+        <div id="recommendation-page" class="page">
+            <div class="page-header">
+                <button class="btn-back" onclick="showPage('dashboard')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Assessor IA</h2>
+            </div>
+
+            <div class="ai-analysis" id="ai-analysis">
+                <div class="analysis-loading" id="analysis-loading">
+                    <div class="ai-thinking">
+                        <i class="fas fa-brain"></i>
+                        <p>Analisando seu perfil e dados de mercado...</p>
+                        <div class="loading-bar">
+                            <div class="loading-progress"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analysis-results" id="analysis-results" style="display: none;">
+                    <div class="recommendation-header">
+                        <h3>Recomendações Personalizadas</h3>
+                        <div class="confidence-score">
+                            <span>Confiança da IA: </span>
+                            <strong id="confidence-level">94%</strong>
+                        </div>
+                    </div>
+
+                    <div class="recommended-portfolios" id="recommended-portfolios">
+                        <!-- Portfolios will be generated by AI -->
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="generateRecommendations()">
+                <i class="fas fa-robot"></i>
+                Gerar Nova Análise
+            </button>
+        </div>
+
+        <!-- Portfolio Page -->
+        <div id="portfolio-page" class="page">
+            <div class="page-header">
+                <button class="btn-back" onclick="showPage('dashboard')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Minha Carteira</h2>
+            </div>
+
+            <div class="portfolio-overview">
+                <div class="portfolio-value-card">
+                    <h3>Patrimônio Total</h3>
+                    <div class="value-display">
+                        <span class="current-value">R$ 47.850,00</span>
+                        <span class="growth positive">+R$ 5.320,00 (+12.5%)</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-allocation">
+                    <h3>Alocação Atual</h3>
+                    <canvas id="allocation-chart" width="300" height="300"></canvas>
+                </div>
+
+                <div class="portfolio-assets">
+                    <h3>Meus Investimentos</h3>
+                    <div id="assets-list" class="assets-list">
+                        <!-- Assets will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Education Page -->
+        <div id="education-page" class="page">
+            <div class="page-header">
+                <button class="btn-back" onclick="showPage('dashboard')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Educação Financeira</h2>
+            </div>
+
+            <div class="education-content">
+                <div class="learning-modules">
+                    <div class="module-card">
+                        <div class="module-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <div class="module-content">
+                            <h3>Iniciante</h3>
+                            <p>Conceitos básicos de investimento</p>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 70%"></div>
+                            </div>
+                            <span class="progress-text">70% concluído</span>
+                        </div>
+                    </div>
+
+                    <div class="module-card">
+                        <div class="module-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="module-content">
+                            <h3>Renda Variável</h3>
+                            <p>Ações, FIIs e fundos</p>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 30%"></div>
+                            </div>
+                            <span class="progress-text">30% concluído</span>
+                        </div>
+                    </div>
+
+                    <div class="module-card">
+                        <div class="module-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="module-content">
+                            <h3>Renda Fixa</h3>
+                            <p>CDB, LCI, LCA, Tesouro Direto</p>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 0%"></div>
+                            </div>
+                            <span class="progress-text">Não iniciado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="market-news">
+                    <h3>Notícias do Mercado</h3>
+                    <div class="news-list">
+                        <div class="news-item">
+                            <h4>Selic sobe para 11.25% e impacta investimentos</h4>
+                            <p>Entenda como a alta da taxa básica afeta sua carteira</p>
+                            <span class="news-time">2h atrás</span>
+                        </div>
+                        <div class="news-item">
+                            <h4>Ibovespa registra alta de 0.85% no dia</h4>
+                            <p>Setor financeiro impulsiona o índice</p>
+                            <span class="news-time">4h atrás</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="modal-overlay" onclick="closeModal()">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 id="modal-title">Título</h3>
+                <button class="btn-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-content" id="modal-content">
+                <!-- Modal content will be populated by JavaScript -->
+            </div>
+            <div class="modal-actions" id="modal-actions">
+                <!-- Modal actions will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="face_integration.js"></script>
+</body>
+</html>
